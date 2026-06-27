@@ -86,6 +86,19 @@ func New(workerID uint16) (*Generator, error) {
 }
 
 func Encode(timestamp uint64, workerID uint16, sequence uint16) (ID, error) {
+	if sequence > maxSequence {
+		return 0, fmt.Errorf("sequence %d exceeds maximum %d", sequence, maxSequence)
+	}
+
+	if timestamp > maxTimeStamp {
+		return 0, fmt.Errorf("timestamp %d exceeds maximum %d", timestamp, maxTimeStamp)
+	}
+
+	return ID(
+		(timestamp << timestampShift) |
+			(uint64(workerID) << workerShift) |
+			uint64(sequence),
+	), nil
 }
 
 func (g *Generator) Next() (ID, error) {
