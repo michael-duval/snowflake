@@ -71,6 +71,18 @@ type Generator struct {
 }
 
 func New(workerID uint16) (*Generator, error) {
+	if workerID > maxWorkerID {
+		return nil, fmt.Errorf("workerID %d exceeds maximum %d", workerID, maxWorkerID)
+	}
+	now := time.Now().UnixMilli()
+	if now < epoch {
+		return nil, fmt.Errorf("system clock %d is before epoch %d", now, epoch)
+	}
+	return &Generator{
+		workerID:      workerID,
+		sequence:      0,
+		lastTimestamp: 0,
+	}, nil
 }
 
 func Encode(timestamp uint64, workerID uint16, sequence uint16) (ID, error) {
