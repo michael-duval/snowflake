@@ -3,7 +3,9 @@ Snowflake-style 64-bit IDs for Go
 
 ## Status
 
-Pre-release. API may change. Built as a foundational library for a larger self-hosted chat project.
+Pre-release. API may change. Built as a foundational library for a larger self-hosted communication platform. 
+
+Also just to understand the implementation behind major high-volume distributed systems.
 
 ## Install
 
